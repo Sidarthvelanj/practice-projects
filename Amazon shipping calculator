@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PROJECT NO: 2 </title>
+  </head>
+  <body>
+    <h1>Amazon Shipping Calculator</h1>
+    <input type="text" class="js-input" placeholder="Enter the total cost">>
+    <button onclick="
+    CalculateTotal(); ">Calculate</button> 
+    <p class = "js-total"></p>
+    <script> 
+    function CalculateTotal() {
+        const inputElement = document.querySelector('.js-input');
+        let cost = inputElement.value;
+
+        if (cost < 40) {
+            cost =+ 40;
+        }
+        document.querySelector('.js-total').innerHTML = `$${cost}`;
+    }
+    </script>
+  </body>
+</html>
