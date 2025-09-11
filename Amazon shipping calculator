@@ -1,30 +1,51 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>PROJECT NO: 2 </title>
+    <title>PROJECT NO: 2</title>
+    <style>
+      .fade {
+        opacity: 0;
+        transition: opacity 1s ease-in;
+      }
+    </style>
   </head>
   <body>
-    <h1>Amazon Shipping Calculator</h1>
+    <h1 class="js-heading">Amazon Shipping Calculator</h1>
     <input type="text" class="js-input" placeholder="Enter the total cost">
-    <button onclick="
-    CalculateTotal(); ">Calculate</button> 
-    <p class = "js-total"></p>
-    <script>
-    // Function to calculate the total cost based on the input
-    // If the input cost is less than $40, add $40 to it. Then, display the total cost.
-    function CalculateTotal() {
-        const inputElement = document.querySelector('.js-input');
-        let cost = Number(inputElement.value);
+    <button onclick="CalculateTotal();">Calculate</button>
+    <p class="js-total fade"></p>
 
+    <script>
+      
+      document.querySelector('.js-total').style.opacity = 0;
+
+      function CalculateTotal() {
+        const inputElement = document.querySelector('.js-input');
+        const resultElement = document.querySelector('.js-total');
+        const headingElement = document.querySelector('.js-heading');
+
+        let cost = Number(inputElement.value);
         let message = '';
+
         if (cost < 40) {
-        cost += 10;
-        message = 'Shipping fee of $10 added.';
+          cost += 10;
+          message = 'Shipping fee of $10 added.';
+        resultElement.style.color = 'red';
+        resultElement.style.fontWeight = 'bold';
         } else {
-        message = 'You qualify for free shipping!';
+          message = 'You qualify for free shipping!';
+        resultElement.style.color = 'green';
+        resultElement.style.fontWeight = 'bold';
         }
-        document.querySelector('.js-total').innerHTML = `Total: $${cost.toFixed(2)}<br>${message}`;
-    }
+
+        resultElement.innerHTML = `Total: $${cost.toFixed(2)}<br>${message}`;
+        headingElement.textContent = 'Thank you for visiting our Shipping Calculator';
+
+        
+        setTimeout(() => {
+          resultElement.style.opacity = 1;
+        }, 100);
+      }
     </script>
   </body>
 </html>
