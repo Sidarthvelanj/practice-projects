@@ -5,19 +5,25 @@
   </head>
   <body>
     <h1>Amazon Shipping Calculator</h1>
-    <input type="text" class="js-input" placeholder="Enter the total cost">>
+    <input type="text" class="js-input" placeholder="Enter the total cost">
     <button onclick="
     CalculateTotal(); ">Calculate</button> 
     <p class = "js-total"></p>
-    <script> 
+    <script>
+    // Function to calculate the total cost based on the input
+    // If the input cost is less than $40, add $40 to it. Then, display the total cost.
     function CalculateTotal() {
         const inputElement = document.querySelector('.js-input');
-        let cost = inputElement.value;
+        let cost = Number(inputElement.value);
 
+        let message = '';
         if (cost < 40) {
-            cost =+ 40;
+        cost += 10;
+        message = 'Shipping fee of $10 added.';
+        } else {
+        message = 'You qualify for free shipping!';
         }
-        document.querySelector('.js-total').innerHTML = `$${cost}`;
+        document.querySelector('.js-total').innerHTML = `Total: $${cost.toFixed(2)}<br>${message}`;
     }
     </script>
   </body>
