@@ -1,51 +1,49 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>PROJECT NO: 2</title>
-    <style>
-      .fade {
-        opacity: 0;
-        transition: opacity 1s ease-in;
-      }
-    </style>
-  </head>
-  <body>
-    <h1 class="js-heading">Amazon Shipping Calculator</h1>
-    <input type="text" class="js-input" placeholder="Enter the total cost">
-    <button onclick="CalculateTotal();">Calculate</button>
-    <p class="js-total fade"></p>
+<head>
+  <title>PROJECT NO: 2</title>
+  <style>
+    .result {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="js-heading">Amazon Shipping Calculator</h1>
+  <input type="text" class="js-input" placeholder="Enter the total cost">
+  <button onclick="calculateTotal()">Calculate</button>
+  <p class="js-total result"></p>
 
-    <script>
-      
-      document.querySelector('.js-total').style.opacity = 0;
+  <script>
+    function calculateTotal() {
+      const inputElement = document.querySelector('.js-input');
+      const resultElement = document.querySelector('.js-total');
+      const headingElement = document.querySelector('.js-heading');
 
-      function CalculateTotal() {
-        const inputElement = document.querySelector('.js-input');
-        const resultElement = document.querySelector('.js-total');
-        const headingElement = document.querySelector('.js-heading');
+      const rawValue = inputElement.value.trim();
 
-        let cost = Number(inputElement.value);
+      if (rawValue === '' || isNaN(rawValue) || Number(rawValue) <= 0) {
+        resultElement.textContent = 'Please enter a valid positive number.';
+        resultElement.style.color = 'orange';
+      } else {
+        const costValue = Number(rawValue);
+        let finalCost = costValue;
         let message = '';
 
-        if (cost < 40) {
-          cost += 10;
-          message = 'Shipping fee of $10 added.';
-        resultElement.style.color = 'red';
-        resultElement.style.fontWeight = 'bold';
+        if (costValue < 40) {
+          finalCost += 10;
+          message = 'Shipping fee of ₹10 added.';
+          resultElement.style.color = 'red';
         } else {
           message = 'You qualify for free shipping!';
-        resultElement.style.color = 'green';
-        resultElement.style.fontWeight = 'bold';
+          resultElement.style.color = 'green';
         }
 
-        resultElement.innerHTML = `Total: $${cost.toFixed(2)}<br>${message}`;
+        resultElement.innerHTML = `Total: ₹${finalCost.toFixed(2)}<br>${message}`;
         headingElement.textContent = 'Thank you for visiting our Shipping Calculator';
-
-        
-        setTimeout(() => {
-          resultElement.style.opacity = 1;
-        }, 100);
       }
-    </script>
-  </body>
+    }
+  </script>
+</body>
 </html>
